@@ -8,6 +8,7 @@ dependencies, no backend and no database. All content lives in four files:
 | `projects.js` | Every project, plus the category list used by the filters |
 | `experience.js` | Professional work history (empty until you add roles) |
 | `profile.js` | Email, LinkedIn, CV path, location |
+| `posts.js` + `blog/` | Blog posts: the list, plus one HTML file per post |
 | `images/` | Screenshots, one folder per project |
 
 `index.html` (the home page), `project.html` (the template for every project
@@ -40,6 +41,19 @@ It reports missing required fields, duplicate IDs, bad dates, screenshot files
 that don't exist, missing alt text, oversized images and links that would break
 under a GitHub Pages subpath. The deploy workflow runs it too and stops the
 deploy if it finds errors.
+
+---
+
+## Write a post
+
+1. Copy `blog/_template.html` to `blog/<id>.html` (e.g. `blog/ledgers-in-go.html`).
+2. Replace the placeholder title, summary, date and read time (title, summary, date, read time) and write the post
+   inside `<div class="prose">`. Use `<p>`, `<h2>`, lists and `<pre><code>` blocks;
+   escape `<`, `>` and `&` inside code.
+3. Add an entry to `posts.js`. The newest 3 posts show on the home page automatically,
+   and every post shows on `blog.html`.
+
+`node site/tools/check.js` fails if a post file is missing or a link inside a post is broken.
 
 ---
 

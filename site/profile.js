@@ -16,7 +16,7 @@ window.PROFILE = {
 
   // Public contact email(s). One string, or a list; the first is the main button.
   // Tip: one address looks cleaner to recruiters. Use [] or '' to hide.
-  email: ['manotikevin815@gmail.com', 'kevinnoty21@gmail.com'],
+  email: 'manotikevin815@gmail.com',
 
   // Full profile URLs. Hidden while empty.
   linkedin: '',

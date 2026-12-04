@@ -15,14 +15,14 @@ const warn = (m) => warnings.push(m);
 // Load the browser data files into a sandbox that has a fake `window`.
 const sandbox = { window: {} };
 vm.createContext(sandbox);
-for (const f of ['profile.js', 'projects.js', 'experience.js']) {
+for (const f of ['profile.js', 'projects.js', 'experience.js', 'posts.js']) {
   try {
     vm.runInContext(fs.readFileSync(path.join(SITE, f), 'utf8'), sandbox, { filename: f });
   } catch (e) {
     err(`${f}: could not be parsed: ${e.message}`);
   }
 }
-const { PROJECTS = [], PROJECT_CATEGORIES = {}, EXPERIENCE = [], EDUCATION = [], CERTIFICATIONS = [], PROFILE = {} } = sandbox.window;
+const { POSTS = [], PROJECTS = [], PROJECT_CATEGORIES = {}, EXPERIENCE = [], EDUCATION = [], CERTIFICATIONS = [], PROFILE = {} } = sandbox.window;
 
 const YM = /^\d{4}-(0[1-9]|1[0-2])$/;
 const isHttp = (u) => /^https?:\/\/\S+$/.test(u);
@@ -112,7 +112,7 @@ if (![].concat(PROFILE.email || []).length) warn('profile.js: email is empty; co
 
 // ---------------------------------------------------------------- html
 // Root-relative links ("/x") break on a project site served from /<repo>/.
-for (const f of ['index.html', 'project.html']) {
+for (const f of ['index.html', 'project.html', 'projects.html', 'blog.html']) {
   const html = fs.readFileSync(path.join(SITE, f), 'utf8');
   for (const m of html.matchAll(/\s(?:href|src)="(\/[^/"][^"]*)"/g)) err(`${f}: root-relative link "${m[1]}" will break under a GitHub Pages subpath`);
   for (const m of html.matchAll(/\s(?:href|src)="(?!https?:|mailto:|#|data:|\/\/)([^"?#]+)/g)) {
@@ -120,8 +120,27 @@ for (const f of ['index.html', 'project.html']) {
   }
 }
 
+// ---------------------------------------------------------------- posts
+const postIds = new Set();
+POSTS.forEach((p, i) => {
+  const where = `posts.js [${i}] ${p && p.id ? `"${p.id}"` : ''}`.trim();
+  for (const k of ['id', 'title', 'date', 'url']) if (!p[k]) err(`${where}: missing required field "${k}"`);
+  if (p.id && postIds.has(p.id)) err(`${where}: duplicate id`);
+  postIds.add(p.id);
+  if (p.date && !/^\d{4}-(0[1-9]|1[0-2])(-\d{2})?$/.test(p.date)) err(`${where}: date must be 'YYYY-MM' or 'YYYY-MM-DD'`);
+  if (p.url && !localFile(p.url)) err(`${where}: post file not found: site/${p.url}`);
+});
+// Links inside post pages are relative to blog/.
+for (const f of fs.existsSync(path.join(SITE, 'blog')) ? fs.readdirSync(path.join(SITE, 'blog')).filter((n) => n.endsWith('.html')) : []) {
+  const html = fs.readFileSync(path.join(SITE, 'blog', f), 'utf8');
+  if (!f.startsWith('_') && html.includes('{{')) err(`blog/${f}: unfilled template placeholder`);
+  for (const m of html.matchAll(/\s(?:href|src)="(?!https?:|mailto:|#|data:|\/\/)([^"?#]+)/g)) {
+    if (!fs.existsSync(path.join(SITE, 'blog', m[1]))) err(`blog/${f}: linked file not found: ${m[1]}`);
+  }
+}
+
 // ---------------------------------------------------------------- report
 for (const w of warnings) console.log(`warn   ${w}`);
 for (const e of errors) console.log(`ERROR  ${e}`);
-console.log(`\n${PROJECTS.length} projects, ${EXPERIENCE.length || 0} roles, ${EDUCATION.length || 0} education, ${CERTIFICATIONS.length || 0} certifications — ${errors.length} error(s), ${warnings.length} warning(s).`);
+console.log(`\n${PROJECTS.length} projects, ${EXPERIENCE.length || 0} roles, ${EDUCATION.length || 0} education, ${CERTIFICATIONS.length || 0} certifications, ${POSTS.length} post(s) — ${errors.length} error(s), ${warnings.length} warning(s).`);
 process.exit(errors.length ? 1 : 0);

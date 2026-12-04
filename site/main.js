@@ -1,9 +1,11 @@
-// Renders the home page (index.html) and the project detail page (project.html)
+// Renders the home page (index.html), the full project list (projects.html),
+// the blog index (blog.html) and the project detail page (project.html)
 // from projects.js, experience.js and profile.js. Content lives in those files;
 // nothing here should need editing to add or change a project.
 (function () {
   const projects = window.PROJECTS || [];
   const experience = window.EXPERIENCE || [];
+  const posts = [...(window.POSTS || [])].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
   const categories = window.PROJECT_CATEGORIES || {};
   const profile = window.PROFILE || {};
   const page = document.body.dataset.page;
@@ -243,10 +245,40 @@
     els.forEach((el) => io.observe(el));
   }
 
+  const HOME_FEATURED = 4; // featured projects shown on the home page
+  const HOME_PREVIEW = 6; // other projects previewed on the home page
+  const HOME_POSTS = 3; // latest posts shown on the home page
+
+  // One line per post: title, summary, month. Same markup on the home page and blog.html.
+  const postRow = (p) => `
+    <li class="post-row">
+      <a href="${esc(safeUrl(p.url))}">
+        <span class="post-title">${esc(p.title)}</span>
+        ${p.summary ? `<span class="post-summary">${esc(p.summary)}</span>` : ''}
+      </a>
+      <time datetime="${esc(p.date)}">${esc(fmtMonth(p.date))}</time>
+    </li>`;
+
+  const card = (p) => `
+    <article class="card">
+      <a class="card-media" href="${detailUrl(p)}" tabindex="-1" aria-hidden="true">${thumb(p)}</a>
+      <div class="card-body">
+        <p class="card-meta">${esc(categoryLabel(p.category))}${p.date ? ` · ${esc(p.date.slice(0, 4))}` : ''} ${statusBadge(p)}</p>
+        <h3><a href="${detailUrl(p)}">${esc(p.title)}</a></h3>
+        <p>${esc(p.summary)}</p>
+        ${tags(p.stack, 4)}
+        <div class="links">
+          <a href="${detailUrl(p)}">Details <span aria-hidden="true">→</span></a>
+          ${ext(p.repo, 'Code')}
+          ${ext(p.live, 'Live')}
+        </div>
+      </div>
+    </article>`;
+
   // ---------------------------------------------------------------- home page
   function renderHome() {
     // Featured
-    const featured = projects.filter((p) => p.featured);
+    const featured = projects.filter((p) => p.featured).slice(0, HOME_FEATURED);
     const featuredEl = $('#featured');
     featuredEl.innerHTML = featured
       .map(
@@ -269,75 +301,29 @@
       .join('');
     if (!featured.length) $('#work').hidden = true;
 
-    // Filters: built from the categories actually used by projects
-    const used = Object.keys(categories).filter((k) => projects.some((p) => p.category === k));
-    projects.forEach((p) => p.category && !used.includes(p.category) && used.push(p.category));
-    const filters = $('#filters');
-    filters.innerHTML = [['all', 'All'], ...used.map((k) => [k, categoryLabel(k)])]
-      .map(
-        ([key, label]) =>
-          `<button type="button" class="chip" data-filter="${esc(key)}" aria-pressed="false">${esc(label)} <span class="chip-count">${
-            key === 'all' ? projects.length : projects.filter((p) => p.category === key).length
-          }</span></button>`
-      )
-      .join('');
+    // Projects preview: a few recent non-featured projects, then a link to the full list
+    const preview = projects
+      .filter((p) => !p.featured)
+      .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
+      .slice(0, HOME_PREVIEW);
+    $('#grid').innerHTML = preview.map(card).join('');
+    const allLink = $('#allProjectsLink');
+    if (allLink) allLink.innerHTML = `View all ${projects.length} projects <span aria-hidden="true">→</span>`;
 
-    const grid = $('#grid');
-    const status = $('#gridStatus');
-    function render(filter) {
-      const shown = projects.filter((p) => filter === 'all' || p.category === filter);
-      grid.innerHTML = shown
-        .map(
-          (p) => `
-          <article class="card">
-            <a class="card-media" href="${detailUrl(p)}" tabindex="-1" aria-hidden="true">${thumb(p)}</a>
-            <div class="card-body">
-              <p class="card-meta">${esc(categoryLabel(p.category))}${p.date ? ` · ${esc(p.date.slice(0, 4))}` : ''} ${statusBadge(p)}</p>
-              <h3><a href="${detailUrl(p)}">${esc(p.title)}</a></h3>
-              <p>${esc(p.summary)}</p>
-              ${tags(p.stack, 4)}
-              <div class="links">
-                <a href="${detailUrl(p)}">Details <span aria-hidden="true">→</span></a>
-                ${ext(p.repo, 'Code')}
-                ${ext(p.live, 'Live')}
-              </div>
-            </div>
-          </article>`
-        )
-        .join('');
-      filters.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === filter)));
-      status.textContent = `Showing ${shown.length} of ${projects.length} projects${
-        filter === 'all' ? '' : ` in ${categoryLabel(filter)}`
-      }.`;
-    }
-
-    filters.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-filter]');
-      if (!btn) return;
-      render(btn.dataset.filter);
-      const url = new URL(window.location.href);
-      if (btn.dataset.filter === 'all') url.searchParams.delete('category');
-      else url.searchParams.set('category', btn.dataset.filter);
-      history.replaceState(null, '', url);
-    });
-    const initial = new URLSearchParams(window.location.search).get('category');
-    render(initial && used.includes(initial) ? initial : 'all');
+    $('#latestPosts').innerHTML = posts.slice(0, HOME_POSTS).map(postRow).join('');
+    if (!posts.length) $('#writing').hidden = true;
 
     renderExperience();
-    renderTimeline();
-    renderEducation();
     renderCv();
     renderContact();
   }
 
   function renderExperience() {
-    const block = $('#workHistory');
     const jobs = experience
       .filter((j) => j && j.title && j.organization)
       .sort((a, b) => String(b.start || '').localeCompare(String(a.start || '')));
     if (!jobs.length) {
-      block.hidden = true;
-      $('#experience').classList.add('no-history');
+      $('#experience').hidden = true;
       return;
     }
     $('#jobs').innerHTML = jobs
@@ -362,58 +348,21 @@
       .join('');
   }
 
+  // Education lives inside the CV card as one compact line.
   function renderEducation() {
     const edu = list(window.EDUCATION).filter((e) => e && e.degree);
     const certs = list(window.CERTIFICATIONS).filter((c) => c && c.name);
-    if (!edu.length && !certs.length) {
-      $('#education').hidden = true;
-      return;
-    }
-    const row = (title, sub, year, url) => `
-      <li class="cred reveal">
-        <div>
-          <h4>${safeUrl(url) ? `<a href="${esc(safeUrl(url))}" target="_blank" rel="noopener">${esc(title)}</a>` : esc(title)}</h4>
-          ${sub ? `<p>${esc(sub)}</p>` : ''}
-        </div>
-        ${year ? `<span class="cred-year">${esc(year)}</span>` : ''}
-      </li>`;
-    $('#degrees').innerHTML = edu.map((e) => row(e.degree, e.institution, e.year, e.url)).join('');
-    $('#certs').innerHTML = certs.map((c) => row(c.name, c.issuer, c.year, c.url)).join('');
-    if (!edu.length) $('#degreesCol').hidden = true;
-    if (!certs.length) $('#certsCol').hidden = true;
-  }
-
-  function renderTimeline() {
-    const dated = projects.filter((p) => /^\d{4}-\d{2}/.test(p.date || '')).sort((a, b) => b.date.localeCompare(a.date));
-    if (!dated.length) {
-      $('#projectTimeline').hidden = true;
-      return;
-    }
-    const years = [...new Set(dated.map((p) => p.date.slice(0, 4)))];
-    $('#timeline').innerHTML = years
-      .map(
-        (y) => `
-        <li class="tl-year reveal">
-          <h4 class="tl-year-label">${y}</h4>
-          <ul class="tl-rows">
-            ${dated
-              .filter((p) => p.date.startsWith(y))
-              .map(
-                (p) => `
-                <li>
-                  <span class="tl-month">${esc(MONTHS[+p.date.slice(5, 7) - 1] || '')}</span>
-                  <a href="${detailUrl(p)}">${esc(p.title)}</a>
-                  <span class="tl-cat">${esc(categoryLabel(p.category))}</span>
-                </li>`
-              )
-              .join('')}
-          </ul>
-        </li>`
-      )
-      .join('');
+    const parts = [
+      ...edu.map((e) => `${esc(e.degree)}, ${esc(e.institution)}${e.year ? ` (${esc(e.year)})` : ''}`),
+      ...certs.map((c) => `${esc(c.name)}, ${esc(c.issuer)}${c.year ? ` (${esc(c.year)})` : ''}`),
+    ];
+    const el = $('#cvEducation');
+    if (parts.length) el.innerHTML = `<span class="faint">Education &amp; certifications:</span> ${parts.join(' · ')}`;
+    else el.hidden = true;
   }
 
   function renderCv() {
+    renderEducation();
     const cv = safeUrl(profile.cv);
     const el = $('#cvActions');
     if (cv) {
@@ -442,6 +391,52 @@
     $('#contactActions').innerHTML = items.join('');
   }
 
+  // ---------------------------------------------------------------- projects page
+  function renderProjectsPage() {
+    // Filters: built from the categories actually used by projects
+    const used = Object.keys(categories).filter((k) => projects.some((p) => p.category === k));
+    projects.forEach((p) => p.category && !used.includes(p.category) && used.push(p.category));
+    const filters = $('#filters');
+    filters.innerHTML = [['all', 'All'], ...used.map((k) => [k, categoryLabel(k)])]
+      .map(
+        ([key, label]) =>
+          `<button type="button" class="chip" data-filter="${esc(key)}" aria-pressed="false">${esc(label)} <span class="chip-count">${
+            key === 'all' ? projects.length : projects.filter((p) => p.category === key).length
+          }</span></button>`
+      )
+      .join('');
+
+    const grid = $('#grid');
+    const status = $('#gridStatus');
+    function render(filter) {
+      const shown = projects.filter((p) => filter === 'all' || p.category === filter);
+      grid.innerHTML = shown.map(card).join('');
+      filters.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === filter)));
+      status.textContent = `Showing ${shown.length} of ${projects.length} projects${
+        filter === 'all' ? '' : ` in ${categoryLabel(filter)}`
+      }.`;
+    }
+
+    filters.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-filter]');
+      if (!btn) return;
+      render(btn.dataset.filter);
+      const url = new URL(window.location.href);
+      if (btn.dataset.filter === 'all') url.searchParams.delete('category');
+      else url.searchParams.set('category', btn.dataset.filter);
+      history.replaceState(null, '', url);
+    });
+    const initial = new URLSearchParams(window.location.search).get('category');
+    render(initial && used.includes(initial) ? initial : 'all');
+  }
+
+  // ---------------------------------------------------------------- blog page
+  function renderBlog() {
+    $('#allPosts').innerHTML = posts.length
+      ? posts.map(postRow).join('')
+      : '<li class="post-row"><span class="faint">First post coming soon.</span></li>';
+  }
+
   // ---------------------------------------------------------------- project page
   function renderProject() {
     const id = new URLSearchParams(window.location.search).get('id');
@@ -455,7 +450,7 @@
           <p class="kicker">404</p>
           <h1>Project not found</h1>
           <p>There is no project with the ID <code>${esc(id || '(none)')}</code>.</p>
-          <a class="btn btn-primary" href="index.html#projects">Browse all projects</a>
+          <a class="btn btn-primary" href="projects.html">Browse all projects</a>
         </section>`;
       return;
     }
@@ -473,14 +468,14 @@
     const bullets = (v) => (list(v).length ? `<ul class="points">${list(v).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '');
 
     const facts = [
-      ['Category', `<a href="index.html?category=${encodeURIComponent(p.category)}#projects">${esc(categoryLabel(p.category))}</a>`],
+      ['Category', `<a href="projects.html?category=${encodeURIComponent(p.category)}">${esc(categoryLabel(p.category))}</a>`],
       p.date && ['Started', esc(fmtMonth(p.date))],
       STATUS[p.status] && ['Status', statusBadge(p)],
     ].filter(Boolean);
 
     root.innerHTML = `
       <section class="wrap detail-head">
-        <a class="back" href="index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+        <a class="back" href="projects.html"><span aria-hidden="true">←</span> All projects</a>
         <p class="kicker">${esc(p.subtitle || categoryLabel(p.category))}</p>
         <h1>${esc(p.title)} ${statusBadge(p)}</h1>
         <p class="lede">${esc(p.summary)}</p>
@@ -543,6 +538,8 @@
 
   initChrome();
   if (page === 'home') renderHome();
+  if (page === 'projects') renderProjectsPage();
+  if (page === 'blog') renderBlog();
   if (page === 'project') renderProject();
   initReveal();
 })();

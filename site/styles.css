@@ -110,24 +110,12 @@ code { font-family: var(--mono); font-size: 0.92em; }
 .lede { font-size: clamp(1.05rem, 1.8vw, 1.17rem); color: var(--muted); max-width: 60ch; margin: 24px 0 32px; }
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 
-.terminal {
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  box-shadow: var(--shadow); overflow: hidden; min-width: 0;
-}
-.terminal-bar {
-  display: flex; align-items: center; gap: 7px; padding: 11px 14px;
-  border-bottom: 1px solid var(--border); background: var(--surface-2);
-}
-.terminal-bar span { width: 10px; height: 10px; border-radius: 50%; background: var(--border-strong); }
-.terminal-bar em { margin-left: auto; font: 12px var(--mono); color: var(--faint); font-style: normal; }
-.terminal pre { margin: 0; padding: 20px 22px 24px; overflow-x: auto; font: 13.5px/1.75 var(--mono); color: var(--muted); }
-.t-prompt { color: var(--accent); user-select: none; }
-.t-key { color: var(--text); }
-.t-cursor {
-  display: inline-block; width: 8px; height: 1.05em; margin-left: 4px; vertical-align: -2px;
-  background: var(--accent); animation: blink 1.2s steps(1) infinite;
-}
-@keyframes blink { 50% { opacity: 0; } }
+.bio p { color: var(--muted); font-size: clamp(1.02rem, 1.6vw, 1.1rem); max-width: 62ch; margin: 0 0 14px; }
+.bio p:first-child { color: var(--text); }
+.bio a, .faint a { color: var(--accent); }
+.bio { margin: 24px 0 32px; }
+.faint { color: var(--faint); }
+.hero-facts { align-self: center; box-shadow: var(--shadow); }
 
 /* ---------------------------------------------------------------- buttons */
 .btn {
@@ -145,7 +133,7 @@ code { font-family: var(--mono); font-size: 0.92em; }
 /* ---------------------------------------------------------------- sections */
 .section { padding-top: 80px; padding-bottom: 80px; border-top: 1px solid var(--border); }
 .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 32px; margin-bottom: 36px; }
-.section-head h2, .cv-card h2 { font-size: clamp(1.6rem, 3.4vw, 2.25rem); }
+.section-head h1, .section-head h2, .cv-card h2 { font-size: clamp(1.6rem, 3.4vw, 2.25rem); }
 .section-head > p { color: var(--muted); margin: 0; max-width: 46ch; }
 .section-kicker { font: 600 12.5px var(--mono); color: var(--accent); margin: 0 0 10px; letter-spacing: .04em; text-transform: uppercase; }
 .kicker { font: 600 12.5px var(--mono); color: var(--accent); margin: 0 0 8px; text-transform: uppercase; letter-spacing: .04em; }
@@ -257,9 +245,6 @@ code { font-family: var(--mono); font-size: 0.92em; }
 @keyframes card-in { from { opacity: 0; transform: translateY(6px); } }
 
 /* ---------------------------------------------------------------- about */
-.about { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; align-items: start; }
-.about-text p { margin: 0 0 16px; color: var(--muted); font-size: 1.05rem; max-width: 64ch; }
-.about-text p:first-child { color: var(--text); font-size: 1.2rem; }
 .about-facts, .facts {
   margin: 0; display: grid; gap: 0;
   border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
@@ -271,9 +256,7 @@ code { font-family: var(--mono); font-size: 0.92em; }
 .about-facts a, .facts a { color: var(--accent); }
 
 /* ---------------------------------------------------------------- experience + timeline */
-.experience { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; }
-#experience.no-history .experience { grid-template-columns: minmax(0, 720px); }
-.col-title { font: 600 12.5px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 20px; }
+.experience-single { max-width: 760px; }
 .tl { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 1px solid var(--border); }
 .tl > li { position: relative; padding-bottom: 28px; }
 .tl > li::before {
@@ -287,17 +270,6 @@ code { font-family: var(--mono); font-size: 0.92em; }
 .tl-org a { color: inherit; }
 .tl-meta { font-size: 14px; color: var(--faint); margin: 2px 0 8px; }
 .tl-item > p { color: var(--muted); margin: 6px 0 10px; }
-.tl-year-label { font: 700 14px var(--mono); color: var(--text); margin-bottom: 10px; line-height: 1.4; }
-.tl-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.tl-rows li {
-  display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; align-items: baseline;
-  padding: 7px 10px; margin: 0 -10px; border-radius: 8px;
-}
-.tl-rows li:hover { background: var(--surface); }
-.tl-month { font: 12px var(--mono); color: var(--faint); }
-.tl-rows a { text-decoration: none; font-weight: 500; }
-.tl-rows a:hover { color: var(--accent); text-decoration: underline; }
-.tl-cat { font: 11.5px var(--mono); color: var(--faint); text-align: right; }
 
 /* shared bullet list */
 .points { margin: 0 0 18px; padding: 0; list-style: none; display: grid; gap: 8px; }
@@ -305,10 +277,6 @@ code { font-family: var(--mono); font-size: 0.92em; }
 .points li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
 
 /* ---------------------------------------------------------------- skills */
-.stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
-.stack-col { border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; background: var(--surface); }
-.stack-col h3 { font: 600 12.5px var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--accent); margin-bottom: 14px; }
-.stack-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; color: var(--muted); }
 
 /* ---------------------------------------------------------------- cv + contact */
 .cv-card {
@@ -389,8 +357,7 @@ code { font-family: var(--mono); font-size: 0.92em; }
 /* ---------------------------------------------------------------- tablet */
 @media (max-width: 960px) {
   .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 72px; padding-bottom: 72px; }
-  .terminal { max-width: 560px; }
-  .about, .experience { grid-template-columns: 1fr; gap: 36px; }
+  .hero-facts { max-width: 560px; }
   .detail-grid { grid-template-columns: 1fr; gap: 40px; }
   .detail-aside { position: static; }
 }
@@ -415,27 +382,60 @@ code { font-family: var(--mono); font-size: 0.92em; }
   .wrap { padding-left: 16px; padding-right: 16px; }
   .hero { padding-top: 52px; padding-bottom: 60px; }
   .eyebrow { font-size: 11.5px; padding: 6px 12px; }
-  .terminal pre { font-size: 12.5px; padding: 16px; }
   .section { padding-top: 60px; padding-bottom: 60px; }
   .section-head { margin-bottom: 28px; }
   .feature-body { padding: 20px; }
   .grid { grid-template-columns: 1fr; }
   .cv-card { padding: 24px; }
   .gallery-2, .gallery-3 { grid-template-columns: 1fr; }
-  .tl-rows li { grid-template-columns: 34px minmax(0, 1fr); }
-  .tl-cat { display: none; }
   .pager { grid-template-columns: 1fr; }
   .pager-next { text-align: left; }
   .contact { padding-top: 72px; padding-bottom: 72px; }
 }
 
-/* ---------------------------------------------------------------- education + certifications */
-.creds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
-.cred-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
-.cred { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 20px; border-top: 1px solid var(--border); }
-.cred:first-child { border-top: 0; }
-.cred h4 { font-size: 1rem; line-height: 1.4; }
-.cred h4 a { color: inherit; }
-.cred p { margin: 2px 0 0; color: var(--muted); font-size: 14.5px; }
-.cred-year { font: 12.5px var(--mono); color: var(--accent); flex: none; }
-@media (max-width: 960px) { .creds { grid-template-columns: 1fr; gap: 36px; } }
+/* ---------------------------------------------------------------- cv education line */
+.cv-card .cv-edu { font-size: 14.5px; max-width: 70ch; }
+
+/* ---------------------------------------------------------------- writing: post lists */
+.page-narrow { max-width: 880px; }
+.post-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+.post-row {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 24px;
+  padding: 18px 0; border-bottom: 1px solid var(--border);
+}
+.post-row > a { display: grid; gap: 4px; text-decoration: none; min-width: 0; }
+.post-title { font-weight: 600; font-size: 1.08rem; transition: color .15s; }
+.post-row > a:hover .post-title { color: var(--accent); }
+.post-summary { color: var(--muted); font-size: 15px; }
+.post-row time { font: 12.5px var(--mono); color: var(--faint); flex: none; }
+
+/* ---------------------------------------------------------------- writing: post page */
+.post { max-width: 720px; padding-top: 56px; padding-bottom: 80px; }
+.post-head { margin-bottom: 40px; }
+.post-head h1 { font-size: clamp(2rem, 5vw, 2.9rem); font-weight: 800; letter-spacing: -0.03em; }
+.post-meta { font: 13px var(--mono); color: var(--faint); margin: 14px 0 0; }
+.prose { font-size: 1.07rem; line-height: 1.75; }
+.prose p, .prose ul, .prose ol { margin: 0 0 1.25em; color: color-mix(in srgb, var(--text) 88%, var(--muted)); }
+.prose h2 { font-size: 1.4rem; margin: 2.2em 0 .7em; }
+.prose a { color: var(--accent); }
+.prose li { margin-bottom: .4em; }
+.prose strong { color: var(--text); }
+.prose :not(pre) > code {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px;
+}
+.prose pre {
+  margin: 0 0 1.5em; padding: 18px 20px; overflow-x: auto; tab-size: 4;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  font: 13.5px/1.7 var(--mono);
+}
+.prose pre code { font-size: inherit; }
+.prose blockquote { margin: 0 0 1.25em; padding-left: 18px; border-left: 3px solid var(--accent); color: var(--muted); }
+.post-foot { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--border); }
+.post-foot p { color: var(--muted); }
+.post-foot a:not(.btn) { color: var(--accent); }
+
+@media (max-width: 600px) {
+  .post-row { flex-direction: column; gap: 6px; }
+  .post { padding-top: 36px; }
+  .prose pre { padding: 14px; font-size: 12.5px; }
+}

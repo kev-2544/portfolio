@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kevin Manoti · Full-Stack Software Engineer</title>
-  <meta name="description" content="Kevin Manoti, full-stack software engineer working in Python, Go and JavaScript/TypeScript: web apps, APIs, integrations and data pipelines.">
+  <meta name="description" content="Kevin Manoti works on product at Payd and builds full-stack apps, APIs and payment systems in Go, Python and TypeScript.">
   <meta property="og:title" content="Kevin Manoti · Full-Stack Software Engineer">
   <meta property="og:description" content="Full-stack software engineer: web apps, APIs, integrations and data pipelines in Python, Go and JavaScript/TypeScript.">
   <meta property="og:type" content="website">
@@ -28,10 +28,9 @@
       </button>
       <nav class="nav-links" id="siteNav" aria-label="Main">
         <a href="#about">About</a>
-        <a href="#projects">Projects</a>
+        <a href="#work">Projects</a>
+        <a href="blog.html">Writing</a>
         <a href="#experience">Experience</a>
-        <a href="#education">Education</a>
-        <a href="#skills">Skills</a>
         <a href="#cv">CV</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -43,40 +42,40 @@
   </header>
 
   <main id="main">
-    <!-- HERO -->
-    <section class="hero wrap">
+    <!-- INTRO -->
+    <section id="about" class="hero wrap">
       <div class="hero-text">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Full-Stack Software Engineer · currently at Payd HQ</p>
-        <h1>I build software end to end: the <em>interface</em>, the <em>API</em> and the <em>data</em> behind it.</h1>
-        <p class="lede">
-          I'm Kevin Manoti, a full-stack software engineer working mainly in Python, Go and
-          JavaScript/TypeScript. I build web apps and the services behind them — React frontends, REST APIs
-          in Django and FastAPI, payment and messaging integrations, databases and data pipelines.
-        </p>
-        <div class="cta">
-          <a class="btn btn-primary" href="#work">See featured work</a>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Product at Payd · Nairobi, Kenya</p>
+        <h1>Hi, I'm Kevin. I build products and the <em>systems</em> underneath them.</h1>
+        <div class="bio">
+          <p>
+            I work on product at Payd, a fintech company, where my days move between the interface people
+            use and the backend that has to get every payment right.
+          </p>
+          <p>
+            Right now I'm learning Go by building a payment system from scratch: idempotent APIs, concurrent
+            workers, and the unglamorous work of making sure money never moves twice. I <a href="blog.html">write
+            about what I learn</a> along the way.
+          </p>
+          <p>
+            I studied Environment Planning, but computers had my attention long before that. In my third year
+            of university I stopped treating code as a hobby. I taught myself, did a bootcamp, and kept shipping
+            things until it became the job.
+          </p>
+        </div>
+        <div class="cta" id="heroActions">
+          <a class="btn btn-primary" href="#work">See my work</a>
           <a class="btn" href="https://github.com/kev-2544" data-github target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-          <a class="btn btn-ghost" href="#contact">Contact</a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
         </div>
       </div>
-      <div class="terminal" aria-hidden="true">
-        <div class="terminal-bar"><span></span><span></span><span></span><em>~/kevin</em></div>
-<pre><code><span class="t-prompt">$</span> whoami
-Kevin Manoti, full-stack software engineer
-
-<span class="t-prompt">$</span> cat now.txt
-full-stack developer @ Payd HQ
-
-<span class="t-prompt">$</span> cat stack.txt
-<span class="t-key">languages</span>  python · go · javascript · typescript
-<span class="t-key">frontend</span>   react · html/css · tailwind
-<span class="t-key">backend</span>    django · fastapi · rest apis
-<span class="t-key">data</span>       postgresql · mysql · dbt
-
-<span class="t-prompt">$</span> git remote -v
-origin   github.com/kev-2544
-archive  github.com/Manoty<span class="t-cursor"></span></code></pre>
-      </div>
+      <dl class="facts hero-facts">
+        <div><dt>Now</dt><dd>Product at Payd</dd></div>
+        <div><dt>Learning</dt><dd>Go · concurrency · payment systems</dd></div>
+        <div><dt>Stack</dt><dd>Python · Go · TypeScript · SQL · React · Django · FastAPI · PostgreSQL</dd></div>
+        <div><dt>Interested in</dt><dd>Database internals · distributed systems · reliable data processing</dd></div>
+        <div><dt>Code</dt><dd><a href="https://github.com/kev-2544" data-github target="_blank" rel="noopener">kev-2544</a> · <a href="https://github.com/Manoty" data-github-old target="_blank" rel="noopener">Manoty</a> <span class="faint">(earlier work)</span></dd></div>
+      </dl>
     </section>
 
     <!-- FEATURED -->
@@ -91,140 +90,42 @@ archive  github.com/Manoty<span class="t-cursor"></span></code></pre>
       <div class="featured" id="featured"></div>
     </section>
 
-    <!-- ABOUT -->
-    <section id="about" class="wrap section">
-      <div class="section-head">
-        <div>
-          <p class="section-kicker">02 · About</p>
-          <h2>Professional summary</h2>
-        </div>
-      </div>
-      <div class="about reveal">
-        <div class="about-text">
-          <p>
-            Software engineer with experience in full-stack development, backend services, API integration,
-            database-driven applications, software testing and technical troubleshooting.
-          </p>
-          <p>
-            I'm currently a Full-Stack Developer at Payd HQ, contributing to application functionality, backend
-            integrations and software problem-solving in a fintech environment. My technical experience includes
-            Python, SQL, JavaScript, TypeScript, PHP, REST APIs, PostgreSQL, MySQL and Git.
-          </p>
-          <p>
-            I'm interested in database internals, query processing, distributed systems, reliable data processing
-            and performance-oriented software engineering.
-          </p>
-        </div>
-        <dl class="about-facts">
-          <div><dt>Current role</dt><dd>Full-Stack Developer · Payd HQ</dd></div>
-          <div><dt>Main languages</dt><dd>Python · Go · JavaScript / TypeScript · SQL</dd></div>
-          <div><dt>Education</dt><dd>BSc Environment Planning and Management · Kenyatta University</dd></div>
-          <div><dt>Interests</dt><dd>Database execution engines · Backend infrastructure · Reliable data processing · Performance-oriented systems</dd></div>
-          <div><dt>Code</dt><dd><a href="https://github.com/kev-2544" data-github target="_blank" rel="noopener">github.com/kev-2544</a> · <a href="https://github.com/Manoty" data-github-old target="_blank" rel="noopener">github.com/Manoty</a> (earlier projects)</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- ALL PROJECTS -->
+    <!-- MORE PROJECTS (preview; full list on projects.html) -->
     <section id="projects" class="wrap section">
       <div class="section-head">
         <div>
-          <p class="section-kicker">03 · Projects</p>
-          <h2>All projects</h2>
+          <p class="section-kicker">02 · Projects</p>
+          <h2>More projects</h2>
         </div>
-        <div class="filters" id="filters" role="group" aria-label="Filter projects by category"></div>
+        <p>A few recent ones. The full list, with filters, is on its own page.</p>
       </div>
-      <p class="sr-only" id="gridStatus" role="status" aria-live="polite"></p>
       <div class="grid" id="grid"></div>
-      <p class="more">More on GitHub: <a href="https://github.com/kev-2544?tab=repositories" target="_blank" rel="noopener">kev-2544 <span aria-hidden="true">↗</span></a> · <a href="https://github.com/Manoty?tab=repositories" target="_blank" rel="noopener">Manoty (earlier) <span aria-hidden="true">↗</span></a></p>
+      <p class="more"><a class="btn" id="allProjectsLink" href="projects.html">View all projects <span aria-hidden="true">→</span></a></p>
     </section>
 
-    <!-- EXPERIENCE + TIMELINE -->
+    <!-- WRITING (latest posts; full list on blog.html) -->
+    <section id="writing" class="wrap section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">03 · Writing</p>
+          <h2>Notes from the build</h2>
+        </div>
+        <p>What I'm learning about Go, payments and building software that holds up.</p>
+      </div>
+      <ul class="post-list" id="latestPosts"></ul>
+      <p class="more"><a class="btn" href="blog.html">All posts <span aria-hidden="true">→</span></a></p>
+    </section>
+
+    <!-- EXPERIENCE -->
     <section id="experience" class="wrap section">
       <div class="section-head">
         <div>
           <p class="section-kicker">04 · Experience</p>
-          <h2>Experience and timeline</h2>
-        </div>
-        <p>Professional roles on the left; personal projects on the right.</p>
-      </div>
-      <div class="experience">
-        <div class="exp-col" id="workHistory">
-          <h3 class="col-title">Professional experience</h3>
-          <ol class="tl" id="jobs"></ol>
-        </div>
-        <div class="exp-col" id="projectTimeline">
-          <h3 class="col-title">Selected personal projects</h3>
-          <ol class="tl tl-compact" id="timeline"></ol>
+          <h2>Where I've worked</h2>
         </div>
       </div>
-    </section>
-
-    <!-- EDUCATION -->
-    <section id="education" class="wrap section">
-      <div class="section-head">
-        <div>
-          <p class="section-kicker">05 · Education</p>
-          <h2>Education and certifications</h2>
-        </div>
-      </div>
-      <div class="creds">
-        <div id="degreesCol">
-          <h3 class="col-title">Education</h3>
-          <ul class="cred-list" id="degrees"></ul>
-        </div>
-        <div id="certsCol">
-          <h3 class="col-title">Certifications</h3>
-          <ul class="cred-list" id="certs"></ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills" class="wrap section">
-      <div class="section-head">
-        <div>
-          <p class="section-kicker">06 · Skills</p>
-          <h2>Technical skills</h2>
-        </div>
-      </div>
-      <div class="stack">
-        <div class="stack-col reveal">
-          <h3>Languages</h3>
-          <ul><li>Python</li><li>Go</li><li>JavaScript</li><li>TypeScript</li><li>SQL</li><li>PHP</li><li>Java (foundational)</li><li>C++ (foundational)</li></ul>
-        </div>
-        <div class="stack-col reveal">
-          <h3>Frontend</h3>
-          <ul><li>React</li><li>TypeScript</li><li>HTML &amp; CSS</li><li>Tailwind CSS</li><li>Vite</li></ul>
-        </div>
-        <div class="stack-col reveal">
-          <h3>Backend</h3>
-          <ul><li>Django &amp; DRF</li><li>FastAPI</li><li>REST APIs</li><li>Backend services</li><li>Application architecture</li><li>Integrations</li><li>Authentication &amp; authorization</li><li>Error handling</li><li>Data processing</li></ul>
-        </div>
-        <div class="stack-col reveal">
-          <h3>Databases</h3>
-          <ul><li>PostgreSQL</li><li>MySQL</li><li>SQL Server</li><li>Relational database design</li><li>SQL queries</li><li>Data persistence</li></ul>
-        </div>
-        <div class="stack-col reveal">
-          <h3>Software engineering</h3>
-          <ul><li>Object-oriented programming</li><li>Modular design</li><li>Debugging</li><li>Maintenance</li><li>Documentation</li><li>Problem-solving</li></ul>
-        </div>
-        <div class="stack-col reveal">
-          <h3>Testing &amp; reliability</h3>
-          <ul><li>API testing</li><li>Functional &amp; integration testing</li><li>Test case design</li><li>Defect investigation</li><li>Quality assurance</li></ul>
-        </div>
-        <div class="stack-col reveal">
-          <h3>Tools</h3>
-          <ul><li>Git &amp; GitHub</li><li>Docker</li><li>Linux</li><li>CI/CD fundamentals</li></ul>
-        </div>
-        <div class="stack-col reveal">
-          <h3>Also used in projects</h3>
-          <ul><li>Celery · Redis</li><li>Django Channels / WebSockets</li><li>dbt · DuckDB</li><li>Streamlit · Plotly</li></ul>
-        </div>
-        <div class="stack-col reveal">
-          <h3>Areas of interest</h3>
-          <ul><li>Database internals</li><li>Query execution</li><li>Distributed systems</li><li>Concurrency</li><li>Performance optimization</li><li>Large-scale data processing</li></ul>
-        </div>
+      <div class="experience-single" id="workHistory">
+        <ol class="tl" id="jobs"></ol>
       </div>
     </section>
 
@@ -232,9 +133,10 @@ archive  github.com/Manoty<span class="t-cursor"></span></code></pre>
     <section id="cv" class="wrap section">
       <div class="cv-card reveal">
         <div>
-          <p class="section-kicker">07 · CV</p>
+          <p class="section-kicker">05 · CV</p>
           <h2>Curriculum vitae</h2>
           <p>Work history, education and skills in one document.</p>
+          <p class="cv-edu" id="cvEducation"></p>
         </div>
         <div class="cta" id="cvActions"></div>
       </div>
@@ -242,9 +144,9 @@ archive  github.com/Manoty<span class="t-cursor"></span></code></pre>
 
     <!-- CONTACT -->
     <section id="contact" class="wrap section contact">
-      <p class="section-kicker">08 · Contact</p>
+      <p class="section-kicker">06 · Contact</p>
       <h2>Let's talk.</h2>
-      <p>For full-stack, backend or data engineering roles, reach me here.</p>
+      <p>Building something, hiring, or just want to talk Go and payments? My inbox is open.</p>
       <div class="cta" id="contactActions">
         <a class="btn btn-primary" href="https://github.com/kev-2544" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
       </div>
@@ -259,6 +161,7 @@ archive  github.com/Manoty<span class="t-cursor"></span></code></pre>
   <script src="profile.js"></script>
   <script src="projects.js"></script>
   <script src="experience.js"></script>
+  <script src="posts.js"></script>
   <script src="main.js"></script>
 </body>
 </html>
