@@ -191,15 +191,17 @@
   function initChrome() {
     // Theme toggle (dark by default; choice remembered)
     const root = document.documentElement;
-    const toggle = $('#themeToggle');
+    const toggles = [...document.querySelectorAll('.theme-toggle')];
     const syncToggle = () =>
-      toggle?.setAttribute('aria-label', root.dataset.theme === 'light' ? 'Use dark theme' : 'Use light theme');
+      toggles.forEach((t) => t.setAttribute('aria-label', root.dataset.theme === 'light' ? 'Use dark theme' : 'Use light theme'));
     syncToggle();
-    toggle?.addEventListener('click', () => {
-      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-      try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
-      syncToggle();
-    });
+    toggles.forEach((t) =>
+      t.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+        syncToggle();
+      })
+    );
 
     // Mobile menu
     const menuBtn = $('#menuToggle');
@@ -226,10 +228,14 @@
 
   // Home page: highlight the nav link for the section currently in the middle of the screen.
   function initScrollSpy() {
-    const links = [...document.querySelectorAll('#siteNav a')];
-    // Section id -> nav link. "More projects" counts as Projects; Writing links to blog.html.
-    const target = { about: '#about', work: '#work', projects: '#work', writing: 'blog.html', experience: '#experience', cv: '#cv', contact: '#contact' };
-    const linkFor = (id) => links.find((a) => a.getAttribute('href') === target[id]);
+    const links = [...document.querySelectorAll('#siteNav a, #sideNav a')];
+    // Section id -> nav hrefs. "More projects" counts as Projects. In the top nav Writing
+    // links to blog.html; in the side nav it links to #writing.
+    const target = {
+      about: ['#about'], work: ['#work'], projects: ['#work'], writing: ['#writing', 'blog.html'],
+      experience: ['#experience'], cv: ['#cv'], contact: ['#contact'],
+    };
+    const linksFor = (id) => links.filter((a) => target[id].includes(a.getAttribute('href')));
     const sections = Object.keys(target).map((id) => document.getElementById(id)).filter(Boolean);
     if (!sections.length) return;
     let current;
@@ -244,7 +250,7 @@
       if (active === current) return;
       current = active;
       links.forEach((a) => a.removeAttribute('aria-current'));
-      linkFor(active.id)?.setAttribute('aria-current', 'location');
+      linksFor(active.id).forEach((a) => a.setAttribute('aria-current', 'location'));
     };
     // Cheap (a handful of rect reads), so it runs directly on scroll.
     window.addEventListener('scroll', update, { passive: true });
@@ -274,7 +280,7 @@
   }
 
   const HOME_FEATURED = 4; // featured projects shown on the home page
-  const HOME_PREVIEW = 6; // other projects previewed on the home page
+  const HOME_PREVIEW = 4; // other projects previewed on the home page
   const HOME_POSTS = 3; // latest posts shown on the home page
 
   // One line per post: title, summary, month. Same markup on the home page and blog.html.
@@ -417,6 +423,16 @@
       ext(profile.x, 'X (Twitter)', 'btn'),
     ].filter(Boolean);
     $('#contactActions').innerHTML = items.join('');
+
+    // Compact links at the bottom of the side column (wide screens).
+    const side = $('#sideLinks');
+    if (side)
+      side.innerHTML = [
+        ext(profile.github, 'GitHub'),
+        ext(profile.x, 'X'),
+        ext(profile.linkedin, 'LinkedIn'),
+        emails[0] ? `<a href="mailto:${esc(emails[0])}">Email</a>` : '',
+      ].filter(Boolean).join('');
   }
 
   // ---------------------------------------------------------------- projects page
