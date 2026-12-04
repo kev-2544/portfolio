@@ -37,10 +37,72 @@ window.PROJECT_CATEGORIES = {
   go: 'Go',
 };
 
-const GH = 'https://github.com/Manoty/';
+const GH = 'https://github.com/Manoty/';   // earlier account
+const GH2 = 'https://github.com/kev-2544/'; // current account
 
 window.PROJECTS = [
   // ---------------------------------------------------------------- featured
+  {
+    id: 'background-jobs-processor',
+    title: 'Background Job Processor',
+    subtitle: 'Concurrent worker pool in Go',
+    category: 'go',
+    featured: true,
+    status: 'completed',
+    date: '2026-11',
+    summary:
+      'An in-memory background job processor in Go: a worker pool over a buffered queue, per-job timeouts, retries with exponential backoff and a dead-letter queue.',
+    description: [
+      'A concurrent job processing system written in plain Go with no external dependencies. A producer pushes jobs onto a buffered channel, a configurable pool of workers processes them, and every job is tracked through pending, processing, retrying, completed and dead-letter states.',
+      'It is an educational, in-memory implementation: jobs are not persisted, and the README sets out what a production version would add (persistent storage, recovery after restarts, distributed workers).',
+    ],
+    stack: ['Go', 'Goroutines', 'Channels', 'context', 'sync'],
+    repo: GH2 + 'background-jobs-processor',
+    problem:
+      'Slow or unreliable work (sending emails, calling third-party APIs) should not block the caller, and a job that fails once should not be lost or retried forever.',
+    solution:
+      'Hand jobs to a bounded queue served by a fixed worker pool. Each attempt runs under a timeout; failures are retried with exponential backoff up to a maximum, after which the job moves to a dead-letter queue for inspection.',
+    implementation: [
+      'Worker pool of goroutines reading from a buffered job channel; worker count and queue capacity are configurable',
+      'Per-attempt timeouts using context.WithTimeout',
+      'Retry delay of baseBackoff × 2^(attempt − 1), capped by a maximum attempt count',
+      'Dead-letter queue for jobs that exhaust their attempts',
+      'Thread-safe job status and attempt tracking with sync.RWMutex',
+      'Graceful shutdown on termination signals',
+      'Unit and integration tests, race-detector clean (go test -race), plus a queue benchmark',
+    ],
+  },
+  {
+    id: 'job-bot',
+    title: 'Kenya Remote Job Alerts',
+    subtitle: 'Scheduled job-alert bot · Python',
+    category: 'backend',
+    featured: true,
+    status: 'completed',
+    date: '2026-10',
+    summary:
+      'A bot that runs twice a day, pulls remote software jobs from five job boards, keeps only roles a Kenya-based candidate can apply for, and sends new ones by Telegram and email.',
+    description: [
+      'The bot fetches listings from Remotive, Remote OK, We Work Remotely, Jooble and Adzuna, filters them by age, role and location eligibility, removes duplicates across boards and against everything already sent, then delivers only new jobs.',
+      'It runs on GitHub Actions at 08:00 and 16:00 Nairobi time. The SQLite database of jobs already seen is kept between runs on a dedicated state branch.',
+    ],
+    stack: ['Python', 'SQLite', 'GitHub Actions', 'Telegram Bot API', 'SMTP', 'Claude API', 'pytest'],
+    repo: GH2 + 'job-bot',
+    problem:
+      'Many "remote" job listings are actually limited to the US or EU. Checking several boards by hand every day, and reading each posting to find out whether someone in Kenya can apply, wastes a lot of time.',
+    solution:
+      'Automate the search and the eligibility check: pull from free job-board APIs and RSS feeds, apply ordered location rules, mark unclear cases as "needs checking", and send only jobs not seen before.',
+    implementation: [
+      'Pluggable sources: adding a job board is one file in jobbot/sources/, discovered automatically',
+      'Ordered rule-based filter (age, title exclusions, role keywords, region restrictions, location eligibility) with the reason logged for every keep or drop',
+      'Optional Claude check for ambiguous listings, cached per job and capped per run',
+      'Deduplication by normalised URL hash and by company + title across boards',
+      'Jobs are only marked as seen after at least one channel (Telegram or email) delivers them',
+      'HTTP client with timeouts and exponential backoff that honours Retry-After',
+      'GitHub Actions workflow runs the tests before every run and persists the database on an orphan state branch',
+      '77 pytest tests covering filters, notifiers, sources and the run loop',
+    ],
+  },
   {
     id: 'paysync',
     title: 'PaySync',
@@ -386,6 +448,79 @@ window.PROJECTS = [
   },
 
   // ---------------------------------------------------------------- go
+  {
+    id: 'go-payment-backend',
+    title: 'Go Payment Backend',
+    subtitle: 'gRPC payments service',
+    category: 'go',
+    status: 'in-progress',
+    date: '2026-11',
+    summary:
+      'A gRPC payment service in Go on PostgreSQL: fee calculation, deposits and transaction lookup, with exact money handling and no floats.',
+    description: [
+      'A payments backend exposing a gRPC PaymentService (CalculateFee, CreateDeposit, GetTransaction), with an AuthService (Signup, Login) defined in protobuf. The code is layered into handler, service and repository packages, with PostgreSQL accessed through pgx.',
+      'Work in progress: a payment-provider interface and a fake provider are in place, but deposits are not yet sent to a real provider.',
+    ],
+    stack: ['Go', 'gRPC', 'Protocol Buffers', 'PostgreSQL', 'pgx'],
+    repo: GH2 + 'go-payment-backend',
+    implementation: [
+      'Service contracts defined in .proto files and generated with protoc',
+      'Handler → service → repository layering; the repository is an interface with a PostgreSQL implementation',
+      'money package converts decimal strings such as "10.50" to int64 minor units and back, per currency (KES, USD, EUR, GBP, UGX), rejecting signs, exponents and extra decimal places',
+      'Transaction IDs are UUIDs, validated before any database lookup',
+      'SQL migration for provider references, ready for a real payment provider',
+      'Unit tests for the money package',
+    ],
+  },
+  {
+    id: 'health-check-service',
+    title: 'Concurrent Health Check Service',
+    category: 'go',
+    date: '2026-11',
+    summary:
+      'Checks many service URLs in parallel with a bounded worker pool, returns results in input order, and stops cleanly on cancellation.',
+    stack: ['Go', 'net/http', 'context'],
+    repo: GH2 + 'Concurrent-Health-Check-Service',
+    implementation: [
+      'Bounded worker pool fed by a jobs channel; worker count is capped at the number of URLs',
+      'Results returned in input order',
+      'Context cancellation (Ctrl+C) stops outstanding checks; 5-second timeout per request',
+      'Response bodies drained with a size limit so connections can be reused',
+      'Tests for status codes and errors, the worker limit, cancellation, edge inputs and goroutine leaks',
+    ],
+  },
+  {
+    id: 'concurrent-api-fetcher',
+    title: 'Concurrent API Fetcher',
+    category: 'go',
+    date: '2026-11',
+    summary:
+      'Fetches several API endpoints at once using a fan-out / fan-in pattern, with context deadlines, status checks and per-request timing.',
+    stack: ['Go', 'net/http', 'context', 'httptest'],
+    repo: GH2 + 'concurrent-API-fetcher',
+    implementation: [
+      'One goroutine per endpoint; results collected through a buffered channel',
+      'WaitGroup plus a coordinator goroutine that closes the results channel safely',
+      'Context-based cancellation and deadlines; HTTP status validation; errors handled per request',
+      'Tests with net/http/httptest',
+    ],
+  },
+  {
+    id: 'go-practice',
+    title: 'Go Payment Functions Practice',
+    category: 'go',
+    date: '2026-11',
+    summary:
+      'Small Go exercises around payments: amount, phone and reference validation, fees, status transitions, retries, webhooks and variadic totals, plus a concurrent URL checker.',
+    stack: ['Go'],
+    repo: GH2 + 'go-functions',
+    implementation: [
+      'go-functions: validation, fee calculation, payment status transitions, retry rules and webhook checks, split into internal packages',
+      'go-payments-functions: withdrawal validation and processing',
+      'payment-variadic-func: variadic functions for fees and transaction totals',
+      'concurrent-url-checker: worker pool with channels, WaitGroup and HTTP timeouts',
+    ],
+  },
   {
     id: 'hexagonal-architecture-go',
     title: 'Hexagonal Architecture in Go',
