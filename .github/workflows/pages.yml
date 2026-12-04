@@ -30,6 +30,8 @@ jobs:
           node-version: 20
       - name: Validate data files
         run: node site/tools/check.js
+      - name: Generate sitemap
+        run: node site/tools/sitemap.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -47,7 +47,7 @@ deploy if it finds errors.
 ## Write a post
 
 1. Copy `blog/_template.html` to `blog/<id>.html` (e.g. `blog/ledgers-in-go.html`).
-2. Replace the placeholder title, summary, date and read time (title, summary, date, read time) and write the post
+2. Replace the placeholder title, summary, date, read time and `POST-ID` (in the head tags) (title, summary, date, read time) and write the post
    inside `<div class="prose">`. Use `<p>`, `<h2>`, lists and `<pre><code>` blocks;
    escape `<`, `>` and `&` inside code.
 3. Add an entry to `posts.js`. The newest 3 posts show on the home page automatically,

@@ -7,6 +7,8 @@
 
 window.PROFILE = {
   name: 'Kevin Manoti',
+  // Public address of the site, ending in '/'. Used for the sitemap and canonical links.
+  siteUrl: 'https://kev-2544.github.io/portfolio/',
   role: 'Full-Stack Software Engineer',
   location: 'Nairobi, Kenya',
   // Main GitHub account (current work). Required.
