@@ -9,7 +9,10 @@ window.PROFILE = {
   name: 'Kevin Manoti',
   role: 'Full-Stack Software Engineer',
   location: 'Nairobi, Kenya',
-  github: 'https://github.com/Manoty',
+  // Main GitHub account (current work). Required.
+  github: 'https://github.com/kev-2544',
+  // Earlier account holding the older projects listed on this site. '' to hide.
+  githubOld: 'https://github.com/Manoty',
 
   // Public contact email(s). One string, or a list; the first is the main button.
   // Tip: one address looks cleaner to recruiters. Use [] or '' to hide.

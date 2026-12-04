@@ -219,6 +219,7 @@
     if (year) year.textContent = new Date().getFullYear();
 
     document.querySelectorAll('[data-github]').forEach((a) => (a.href = safeUrl(profile.github) || a.href));
+    document.querySelectorAll('[data-github-old]').forEach((a) => (a.href = safeUrl(profile.githubOld) || a.href));
   }
 
   // Subtle fade-in on scroll. Skipped entirely for reduced-motion users.
@@ -434,6 +435,7 @@
         (e, i) => `<a class="btn${i === 0 ? ' btn-primary' : ''}" href="mailto:${esc(e)}">${i === 0 ? 'Email ' : ''}${esc(e)}</a>`
       ),
       ext(profile.github, 'GitHub', 'btn' + (emails.length ? '' : ' btn-primary')),
+      ext(profile.githubOld, 'GitHub (earlier projects)', 'btn'),
       ext(profile.linkedin, 'LinkedIn', 'btn'),
       ext(profile.x, 'X (Twitter)', 'btn'),
     ].filter(Boolean);
