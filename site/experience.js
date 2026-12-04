@@ -27,14 +27,8 @@ window.EXPERIENCE = [
     organization: 'Payd HQ',
     start: '2026-07',
     end: null,
-    responsibilities: [
-      'Develop and maintain frontend and backend application functionality.',
-      'Implement features, API integrations, and data workflows.',
-      'Investigate software defects and resolve technical issues.',
-      'Support backend services and integrations with external systems.',
-      'Contribute to maintainable code, documentation, and application quality.',
-      'Work with application components in a fintech environment involving payment and transaction workflows.',
-    ],
+    description:
+      'Build and maintain features across the frontend and backend of a fintech product: API integrations, data workflows, and the payment and transaction flows underneath them. When something breaks, I track it down and fix it.',
   },
   {
     title: 'IT & Network Support Engineer Intern',
@@ -42,24 +36,16 @@ window.EXPERIENCE = [
     type: 'Internship',
     start: '2025-05',
     end: '2025-12',
-    responsibilities: [
-      'Developed automation scripts and tools to streamline operational workflows.',
-      'Monitored enterprise systems and analyzed performance information for troubleshooting.',
-      'Investigated technical issues and collaborated with engineering teams on solutions.',
-      'Supported deployment, maintenance, and troubleshooting of internal technology solutions.',
-    ],
+    description:
+      'Wrote automation scripts to streamline operational workflows, monitored enterprise systems, and worked with engineering teams to diagnose and resolve technical issues.',
   },
   {
     title: 'Web Development, QA & Customer Support',
     organization: 'Payd HQ',
     start: '2024-01',
     end: '2024-05',
-    responsibilities: [
-      'Tested backend APIs and application functionality against requirements.',
-      'Designed and executed test cases to identify functional and integration defects.',
-      'Reproduced, documented, and tracked defects for resolution.',
-      'Collaborated with developers to improve application quality and reliability.',
-    ],
+    description:
+      'Tested backend APIs and application features against requirements: designed test cases, reproduced and documented defects, and worked with developers to get them fixed.',
   },
   {
     title: 'Web Developer & Customer Support Intern',
@@ -67,12 +53,8 @@ window.EXPERIENCE = [
     type: 'Internship',
     start: '2023-05',
     end: '2023-06',
-    responsibilities: [
-      'Supported web application development using Python, PHP, and MySQL.',
-      'Investigated application defects and database-related issues.',
-      'Assisted with integrations and application enhancements.',
-      'Documented technical issues and collaborated on troubleshooting.',
-    ],
+    description:
+      'Helped build web application features in Python, PHP and MySQL, and investigated application and database issues.',
     stack: ['Python', 'PHP', 'MySQL'],
   },
 ];

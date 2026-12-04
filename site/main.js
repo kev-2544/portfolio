@@ -224,6 +224,34 @@
     document.querySelectorAll('[data-github-old]').forEach((a) => (a.href = safeUrl(profile.githubOld) || a.href));
   }
 
+  // Home page: highlight the nav link for the section currently in the middle of the screen.
+  function initScrollSpy() {
+    const links = [...document.querySelectorAll('#siteNav a')];
+    // Section id -> nav link. "More projects" counts as Projects; Writing links to blog.html.
+    const target = { about: '#about', work: '#work', projects: '#work', writing: 'blog.html', experience: '#experience', cv: '#cv', contact: '#contact' };
+    const linkFor = (id) => links.find((a) => a.getAttribute('href') === target[id]);
+    const sections = Object.keys(target).map((id) => document.getElementById(id)).filter(Boolean);
+    if (!sections.length) return;
+    let current;
+    const update = () => {
+      // Active = the last section whose top has passed 40% of the screen height,
+      // or the last section once the page is scrolled to the bottom.
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      const line = window.innerHeight * 0.4;
+      const active = atBottom
+        ? sections[sections.length - 1]
+        : sections.filter((s) => s.getBoundingClientRect().top <= line).pop() || sections[0];
+      if (active === current) return;
+      current = active;
+      links.forEach((a) => a.removeAttribute('aria-current'));
+      linkFor(active.id)?.setAttribute('aria-current', 'location');
+    };
+    // Cheap (a handful of rect reads), so it runs directly on scroll.
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
   // Subtle fade-in on scroll. Skipped entirely for reduced-motion users.
   function initReveal() {
     const els = document.querySelectorAll('.reveal');
@@ -537,7 +565,10 @@
   }
 
   initChrome();
-  if (page === 'home') renderHome();
+  if (page === 'home') {
+    renderHome();
+    initScrollSpy();
+  }
   if (page === 'projects') renderProjectsPage();
   if (page === 'blog') renderBlog();
   if (page === 'project') renderProject();
